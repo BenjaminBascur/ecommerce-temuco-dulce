@@ -1,8 +1,23 @@
 body {
-    background-color: #a37720;
+    background-color: #926666;
     color: #745a52;
 }
 
 .text-reposteria {
     color: #ff85a2 !important;
+}
+
+
+.card-img-top {
+    height: 200px;       
+    object-fit: cover;   
+    object-position: center; 
+}
+
+
+.card {
+    transition: transform 0.3s ease;
+}
+.card:hover {
+    transform: translateY(-5px);
 }

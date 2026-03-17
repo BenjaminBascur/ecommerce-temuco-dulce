@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Carrito | Temuco Dulce</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header>
+       <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+         <div class="container">
+           <a class="navbar-brand fw-bold text-warning" href="index.html">🍩 Temuco Dulce</a>
+            <div class="ms-auto">
+              <a class="btn btn-outline-dark position-relative" href="carrito.html">
+               Carrito 🛒
+              <span id="contador-carrito" class="badge rounded-pill bg-danger">0</span>
+             </a>
+            </div>
+         </div>
+        </nav>
+    </header>
+
+    <main class="container my-5">
+        <h2 class="mb-4 text-dark">Tu Carrito de Compras</h2>
+        
+        <div class="row">
+            <div class="col-lg-8">
+               <div class="table-responsive">
+                 <table class="table table-hover align-middle">
+                     <thead class="table-light">
+                       <tr>
+                          <th scope="col">Producto</th>
+                          <th scope="col">Precio</th>
+                          <th scope="col">Acción</th>
+                        </tr>
+                     </thead>
+                     <tbody id="tabla-carrito">
+                     </tbody>
+                 </table>
+               </div>
+            </div>
+            
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                  <h5 class="card-title">Resumen de compra</h5>
+                    <hr>
+                  <div class="d-flex justify-content-between mb-3">
+                    <span>Total:</span>
+                  <strong id="total-carrito" class="text-primary fs-4">$0</strong>
+                  </div>
+                    <button class="btn btn-warning w-100 mb-2">Proceder al pago</button>
+                    <button onclick="vaciarCarrito()" class="btn btn-outline-danger w-100">Vaciar carrito</button>
+                  </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+    
+        function renderizarCarrito() {
+            const tabla = document.getElementById('tabla-carrito');
+            const totalTexto = document.getElementById('total-carrito');
+            let total = 0;
+
+            tabla.innerHTML = '';
+
+            if (carrito.length === 0) {
+                tabla.innerHTML = '<tr><td colspan="3" class="text-center text-muted">Tu carrito está vacío. ¡Llénalo de dulzura! 🙂</td></tr>';
+                totalTexto.innerText = '$0';
+                return;
+            }
+
+            carrito.forEach((producto, index) => {
+                total += producto.precio;
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>
+                        <div class="d-flex align-items-center">
+                          <img src="${producto.imagen}" alt="${producto.nombre}" style="width: 50px; height: 50px; object-fit: cover;" class="rounded me-3">
+                            ${producto.nombre}
+                        </div>
+                    </td>
+                    <td class="fw-bold">$${producto.precio.toLocaleString('es-CL')}</td>
+                    <td>
+                        <button onclick="eliminarDelCarrito(${index})" class="btn btn-sm btn-danger">X</button>
+                    </td>
+                `;
+                tabla.appendChild(tr);
+            });
+
+            totalTexto.innerText = '$' + total.toLocaleString('es-CL');
+        }
+
+        
+        window.eliminarDelCarrito = (index) => {
+            carrito.splice(index, 1); 
+            localStorage.setItem('carritoTemucoDulce', JSON.stringify(carrito));
+            renderizarCarrito();
+            actualizarContador();
+        };
+
+        window.vaciarCarrito = () => {
+            carrito = [];
+            localStorage.removeItem('carritoTemucoDulce');
+            renderizarCarrito();
+            actualizarContador();
+        };
+
+
+        document.addEventListener('DOMContentLoaded', renderizarCarrito);
+    </script>
+</body>
+</html>
